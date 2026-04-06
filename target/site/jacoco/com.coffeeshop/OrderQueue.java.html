@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrderQueue.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Coffee Shop</a> &gt; <a href="index.source.html" class="el_package">com.coffeeshop</a> &gt; <span class="el_source">OrderQueue.java</span></div><h1>OrderQueue.java</h1><pre class="source lang-java linenums">package com.coffeeshop;
+
+import java.util.ArrayDeque;
+import java.util.Objects;
+import java.util.Queue;
+
+/**
+ * FIFO queue for coffee orders. Processing moves an order to {@link OrderStatus#PROCESSING}
+ * then {@link OrderStatus#COMPLETED}.
+ */
+<span class="fc" id="L11">public class OrderQueue {</span>
+
+<span class="fc" id="L13">    private final Queue&lt;Order&gt; queue = new ArrayDeque&lt;&gt;();</span>
+
+    public void enqueue(Order order) {
+<span class="fc" id="L16">        queue.add(Objects.requireNonNull(order, &quot;order&quot;));</span>
+<span class="fc" id="L17">    }</span>
+
+    public Order peekNext() {
+<span class="fc" id="L20">        return queue.peek();</span>
+    }
+
+    /**
+     * Removes the next order from the queue and marks it {@link OrderStatus#PROCESSING}.
+     *
+     * @return the order being processed, or {@code null} if the queue is empty
+     */
+    public Order startProcessingNext() {
+<span class="fc" id="L29">        Order next = queue.poll();</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (next != null) {</span>
+<span class="fc" id="L31">            next.setStatus(OrderStatus.PROCESSING);</span>
+        }
+<span class="fc" id="L33">        return next;</span>
+    }
+
+    /**
+     * Completes the given order if it is currently {@link OrderStatus#PROCESSING}.
+     *
+     * @return {@code true} if the order was completed
+     */
+    public boolean complete(Order order) {
+<span class="fc" id="L42">        Objects.requireNonNull(order, &quot;order&quot;);</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (order.getStatus() != OrderStatus.PROCESSING) {</span>
+<span class="fc" id="L44">            return false;</span>
+        }
+<span class="fc" id="L46">        order.setStatus(OrderStatus.COMPLETED);</span>
+<span class="fc" id="L47">        return true;</span>
+    }
+
+    public int size() {
+<span class="fc" id="L51">        return queue.size();</span>
+    }
+
+    public boolean isEmpty() {
+<span class="fc" id="L55">        return queue.isEmpty();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChatService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Coffee Shop</a> &gt; <a href="index.source.html" class="el_package">com.coffeeshop</a> &gt; <span class="el_source">ChatService.java</span></div><h1>ChatService.java</h1><pre class="source lang-java linenums">package com.coffeeshop;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * In-memory chat between staff and customers (demo implementation).
+ */
+public class ChatService {
+
+<span class="fc" id="L13">    private final List&lt;String&gt; messages = new ArrayList&lt;&gt;();</span>
+    private final int maxMessages;
+
+    public ChatService() {
+<span class="fc" id="L17">        this(500);</span>
+<span class="fc" id="L18">    }</span>
+
+<span class="fc" id="L20">    public ChatService(int maxMessages) {</span>
+<span class="pc bpc" id="L21" title="1 of 2 branches missed.">        if (maxMessages &lt;= 0) {</span>
+<span class="nc" id="L22">            throw new IllegalArgumentException(&quot;maxMessages must be positive&quot;);</span>
+        }
+<span class="fc" id="L24">        this.maxMessages = maxMessages;</span>
+<span class="fc" id="L25">    }</span>
+
+    public void sendMessage(String sender, String text) {
+<span class="fc" id="L28">        Objects.requireNonNull(sender, &quot;sender&quot;);</span>
+<span class="fc" id="L29">        Objects.requireNonNull(text, &quot;text&quot;);</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (sender.isBlank()) {</span>
+<span class="fc" id="L31">            throw new IllegalArgumentException(&quot;sender must not be blank&quot;);</span>
+        }
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        if (text.isBlank()) {</span>
+<span class="fc" id="L34">            throw new IllegalArgumentException(&quot;text must not be blank&quot;);</span>
+        }
+<span class="fc" id="L36">        String line = sender + &quot;: &quot; + text;</span>
+<span class="fc" id="L37">        messages.add(line);</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        while (messages.size() &gt; maxMessages) {</span>
+<span class="fc" id="L39">            messages.remove(0);</span>
+        }
+<span class="fc" id="L41">    }</span>
+
+    public List&lt;String&gt; getMessages() {
+<span class="fc" id="L44">        return Collections.unmodifiableList(new ArrayList&lt;&gt;(messages));</span>
+    }
+
+    public String getLastMessage() {
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (messages.isEmpty()) {</span>
+<span class="fc" id="L49">            return null;</span>
+        }
+<span class="fc" id="L51">        return messages.get(messages.size() - 1);</span>
+    }
+
+    public void clear() {
+<span class="fc" id="L55">        messages.clear();</span>
+<span class="fc" id="L56">    }</span>
+
+    public int messageCount() {
+<span class="fc" id="L59">        return messages.size();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
